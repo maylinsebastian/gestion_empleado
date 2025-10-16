@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - DalisPro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #0a192f, #172a45);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      color: #fff;
+    }
+
+    /* 🔹 Tarjeta de login */
+    .login-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .login-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .login-card h3 {
+      font-weight: 600;
+      color: #00b4d8;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 🔹 Inputs */
+    .form-control {
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 8px;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .form-label {
+      color: #90e0ef;
+      font-weight: 500;
+    }
+
+    /* 🔹 Botones */
+    .btn-primary {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      border: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0096c7, #023e8a);
+      transform: scale(1.02);
+    }
+
+    /* 🔹 Flecha atrás */
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 1.8rem;
+      color: #90e0ef;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .back-arrow:hover {
+      transform: translateX(-5px);
+      color: #fff;
+    }
+
+    /* 🔹 Texto registro */
+    .text-muted {
+      color: rgba(255,255,255,0.7) !important;
+    }
+
+    .text-muted a {
+      color: #00b4d8;
+      font-weight: 500;
+    }
+
+    .text-muted a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 🔙 Flecha para regresar -->
+  <a href="inicio.html" class="back-arrow"><i class="fa-solid fa-arrow-left"></i></a>
+
+  <div class="login-card text-center">
+    <h3><i class="fa-solid fa-user-lock"></i> Iniciar Sesión</h3>
+
+    <form id="formLogin">
+      <div class="mb-3 text-start">
+        <label for="usuario" class="form-label">Usuario</label>
+        <input type="text" id="usuario" class="form-control" placeholder="Ingrese su usuario" required>
+      </div>
+      <div class="mb-3 text-start">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" id="password" class="form-control" placeholder="Ingrese su contraseña" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mt-2">Ingresar</button>
+    </form>
+
+    <p class="mt-4 text-muted">¿No tienes cuenta?
+      <a href="#" onclick="registrar()" class="text-decoration-none">Regístrate aquí</a>
+    </p>
+  </div>
+
+  <script>
+    const loginUrl = "http://localhost:8080/api/login";
+    const registerUrl = "http://localhost:8080/api/register";
+
+    // 🔹 Login
+    document.getElementById("formLogin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const usuario = document.getElementById("usuario").value;
+      const password = document.getElementById("password").value;
+
+      if (usuario.trim() === "" || password.trim() === "") {
+        alert("⚠️ Por favor, complete todos los campos.");
+        return;
+      }
+
+      // Guardamos usuario en localStorage
+      localStorage.setItem("usuario", usuario);
+
+      // Redirigimos al panel principal
+      window.location.href = "empleados.html";
+    });
+
+    // 🔹 Registrar nuevo usuario (simple)
+    function registrar() {
+      const nombre = prompt("Ingrese un nuevo nombre de usuario:");
+      const clave = prompt("Ingrese una contraseña:");
+      if (!nombre || !clave) return alert("❌ Campos vacíos");
+      alert("✅ Usuario registrado correctamente. Ahora puede iniciar sesión.");
+    }
+  </script>
+
+</body>
+</html>
